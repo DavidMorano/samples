@@ -1,0 +1,43 @@
+/* libutil MODULE (primary) */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
+
+/* UNIX® kernel support subroutines */
+/* version %I% last-modified %G% */
+
+
+/* Copyright © 2020 David A­D­ Morano.  All rights reserved. */
+
+module ;
+
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+
+export module libutil ;
+
+export import :getlen ;
+export import :lenstr ;
+export import :lenstrarr ;
+export import :loadstrs ;
+export import :memclear ;
+export import :memload ;
+export import :memcopy ;
+export import :memcpy ;
+export import :memb ;
+export import :resumelife ;
+export import :stpcpy ;
+export import :strcopy ;
+export import :strcpy ;
+export import :strlen ;
+export import :strxspn ;
+export import :getbyte ;
+export import :operators ;
+export import :cmpx ;
+export import :strcmp ;
+
+
