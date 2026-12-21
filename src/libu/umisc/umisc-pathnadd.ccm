@@ -1,0 +1,62 @@
+/* umisc-pathnadd MODULE (primary-module-interface) */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
+
+/* UNIX® Miscellaneous support */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-03-21, David A­D­ Morano
+	This module was originally written.
+
+	= 2020-05-07, David A-D- Morano
+	I converted this (formerly a header-only file) to a module.
+
+*/
+
+/* Copyright © 1998,2020 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+  	Module:
+	umisc
+
+	Description:
+	This module provides miscellaneous UNIX® or other
+	common (library oriented) subroutines.
+
+*******************************************************************************/
+
+module ;
+
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<uconcepts.hh>		/* LIBU */
+
+export module umisc:pathnadd ;
+
+export {
+    int pathnaddw(char *,int,int,ccp,int = -1) noex ;
+    int pathnaddx(char *,int,int,int,ccp,...) noex ;
+} /* end export */
+
+export {
+    inline int pathnadd(char *pbuf,int plen,int pl,ccp sp,int sl = -1) noex {
+	return pathnaddw(pbuf,plen,pl,sp,sl) ;
+    } /* end */
+} /* end export */
+
+export {
+    template<conccharp ... Args>
+    inline int pathnadd(char *dbuf,int dl,Args ... args) noex {
+	cint	na = npack(Args) ;
+	return pathnaddx(dbuf,dl,na,args ...) ;
+    } /* end */
+} /* end export */
+
+
