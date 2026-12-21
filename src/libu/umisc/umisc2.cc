@@ -1,0 +1,133 @@
+/* umisc2 MODULE (module-implementation-unit) */
+/* charset=ISO8859-1 */
+/* lang=C++20 */
+
+/* UNIX® Miscellaneous support */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-07-19, David A­D­ Morano
+	This code was originally written.
+
+	= 2020-05-07, David A-D- Morano
+	I converted this (formerly a header-only file) to a module.
+
+*/
+
+/* Copyright © 1998,2020 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+  	Module:
+	umisc
+
+	Description:
+	This module provides miscellaneous UNIX® or other
+	common (library oriented) subroutines.
+
+*******************************************************************************/
+
+module ;
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usupport.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+
+module umisc ;
+
+/* local defines */
+
+
+/* local namespaces */
+
+
+/* local typedefs */
+
+
+/* external subroutines */
+
+
+/* external variables */
+
+
+/* local structures */
+
+
+/* forward references */
+
+local int getrlen(int plen) noex {
+    	int		rs = SR_INVALID ;
+	if (plen > 0) ylikely {
+	    rs = plen ;
+	} /* end */
+	return rs ;
+} /* end subroutine (getrlen) */
+
+
+/* local variables */
+
+
+/* exported variables */
+
+
+/* exported subroutines */
+
+int mknpath1w(char *pp,int pl,
+		cc *s1,int sl) noex {
+	return mknpathxw(pp,pl,1,s1,sl) ;
+} /* end subroutine (mknpath1w) */
+
+int mknpath2w(char *pp,int pl,
+		cc *s1,cc *s2,int sl) noex {
+	return mknpathxw(pp,pl,2,s1,s2,sl) ;
+} /* end subroutine (mknpath2w) */
+
+int mknpath3w(char *pp,int pl,
+		cc *s1,cc *s2,cc *s3,int sl) noex {
+	return mknpathxw(pp,pl,3,s1,s2,s3,sl) ;
+} /* end subroutine (mknpath3w) */
+
+int mknpath4w(char *pp,int pl,
+		cc *s1,cc *s2,cc *s3,cc *s4,int sl) noex {
+	return mknpathxw(pp,pl,4,s1,s2,s3,s4,sl) ;
+} /* end subroutine (mknpath4w) */
+
+int mknpath5w(char *pp,int pl,
+		cc *s1,cc *s2,cc *s3,cc *s4,cc *s5,int sl) noex {
+	return mknpathxw(pp,pl,5,s1,s2,s3,s4,s5,sl) ;
+} /* end subroutine (mknpath5w) */
+
+int mknpath6w(char *pp,int pl,
+		cc *s1,cc *s2,cc *s3,cc *s4,cc *s5,cc *s6,int sl) noex {
+	return mknpathxw(pp,pl,6,s1,s2,s3,s4,s5,s6,sl) ;
+} /* end subroutine (mknpath6w) */
+
+int mknpathxw(char *pbuf,int µplen,int n,...) noex {
+	va_list		ap ;
+	int		rs = SR_FAULT ;
+	int		pl = 0 ;
+	if (pbuf) ylikely {
+	    if ((rs = getrlen(µplen)) >= 0) ylikely {
+		cint	plen = rs ;
+		int	sl = -1 ;
+	        va_beg(ap,n) ;
+	        for (int i = 0 ; (rs >= 0) && (i < n) ; i += 1) {
+	            ccharp sp = (ccharp) va_arg(ap,ccharp) ;
+	            if (i == (n - 1)) sl = (int) va_arg(ap,int) ;
+		    if (! sp) break ;
+		    rs = pathnadd(pbuf,plen,pl,sp,sl) ;
+		    pl = rs ;
+	        } /* end for */
+	        va_end(ap) ;
+	    } /* end if (getrlen) */
+	} /* end if (non-null) */
+	return (rs >= 0) ? pl : rs ;
+} /* end subroutine (mknpathxw) */
+
+
