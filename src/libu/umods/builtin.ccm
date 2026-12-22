@@ -1,0 +1,151 @@
+/* builtin HEADER */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
+
+/* subroutine interfaces to compiler built-in instrinsics */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 1998-04-10, David A-D- Morano
+	Originally written for Rightcore Network Services.
+
+*/
+
+/* Copyright © 1998 David A­D­ Morano.  All rights reserved. */
+
+/*******************************************************************************
+
+	Group:
+	builtin
+
+	Description:
+	I either make the GCC built-in intrinsics available (but under
+	other names) or I implment an alternative.
+
+*******************************************************************************/
+
+module ;
+
+#include	<envstandards.h>	/* ordered first to configure */
+#include	<climits>		/* CSTD |UINT_MAX| */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<concepts>		/* C++STD */
+#include	<clanguage.h>		/* LIBU */
+#include	<utypedefs.h>		/* LIBU */
+#include	<utypealiases.h>	/* LIBU */
+#include	<usysdefs.h>		/* LIBU */
+#include	<stdintx.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+
+export module builtin ;
+
+#if defined(__has_builtin)
+#  if __has_builtin(__builtin_addc)
+#define	F_ADDC	1
+conex inline uint	builtin_addc(uint v0,uint v1,uint ci,
+		mut uint *cop) noex {
+    return __builtin_addc(v0,v1,ci,cop) ;
+} /* end subroutine */
+conex inline ulong	builtin_addc(ulong v0,ulong v1,ulong ci,
+		mut ulong *cop) noex {
+    return __builtin_addcl(v0,v1,ci,cop) ;
+} /* end subroutine */
+#  else
+#define	F_ADDC	0
+#  endif
+#else
+#define	F_ADDC	0
+#endif /* defined(__has_builtin) */
+
+#if	(F_ADDC == 0)
+template <integral_unsigned UT>
+conex inline UT builtin_addc(UT v0,UT v1,UT ci,mut UT *) noex {
+    return v0 + v1 + ci ;
+} /* end subroutine */
+#endif /* ADDC needed */
+
+#if defined(__has_builtin)
+#  if __has_builtin(__builtin_subc)
+#define	F_SUBC	1
+conex inline uint	builtin_subc(uint v0,uint v1,uint ci,
+		mut uint *cop) noex {
+    return __builtin_subc(v0,v1,ci,cop) ;
+} /* end subroutine */
+conex inline ulong	builtin_subc(ulong v0,ulong v1,ulong ci,
+		mut ulong *cop) noex {
+    return __builtin_subcl(v0,v1,ci,cop) ;
+} /* end subroutine */
+#  else
+#define	F_SUBC	0
+#  endif
+#else
+#define	F_SUBC	0
+#endif /* defined(__has_builtin) */
+
+#if	(F_SUBC == 0)
+template <integral_unsigned UT>
+conex inline UT builtin_subc(UT v0,UT v1,UT ci,mut UT *) noex {
+    return v0 + v1 + ci ;
+} /* end subroutine */
+#endif /* SUBC needed */
+
+conex bool	f_machaddc	= F_ADDC ;
+conex bool	f_machsubc	= F_SUBC ;
+
+template<typename UT> conex inline uint mach_addone(UT &r,UT v) noex {
+	r = v + 1 ;
+	return uint(r < v) ; /* carry-out */
+} /* end subroutine (mach_addone) */
+
+template<typename UT> conex inline uint mach_subone(UT &r,UT v) noex {
+	r = v - 1 ;
+	return uint(r > v) ; /* carry-out */
+} /* end subroutine (mach_subone) */
+
+conex int	sz_uint		= szof(uint) ;
+conex int	sz_ulong	= szof(ulong) ;
+
+template<typename UT>
+conex bool szok = ((szof(UT) == sz_uint) || (szof(UT) == sz_ulong)) ;
+
+export {
+    template<typename UT> 
+    conex inline UT mach_addc(UT v0,UT v1,UT ci,mut UT *cop) noex {
+    	UT	r ;
+    	if_conex (f_machaddc && szok<UT>) {
+	    r = builtin_addc(v0,v1,ci,cop) ;
+	} else {
+    	    uint co = 0 ;
+	    r = v0 + v1 ;
+	    co = (r < v0) || (r < v1) ; /* <- for "adding" */
+	    if (ci) {
+	        UT t = r ;
+	        co += mach_addone(r,t) ;
+	    } /* end */
+	    if (cop) *cop = UT(co) ;
+	} /* end if_conex (f_machaddc) */
+	return r ;
+    } /* end subroutine (mach_addc) */
+    template<typename UT> 
+    conex inline UT mach_subc(UT v0,UT v1,UT ci,mut UT *cop) noex {
+    	UT	r ;
+    	if_conex (f_machsubc && szok<UT>) {
+	    r = builtin_subc(v0,v1,ci,cop) ;
+	} else {
+    	    uint co = 0 ;
+	    r = v0 - v1 ;
+	    co = (r > v0) || (v0 < v1) ; /* <- for "subtracting" */
+	    if (ci) {
+	        UT t = r ;
+	        co += mach_subone(r,t) ;
+	    } /* end */
+	    *cop = UT(co) ;
+	} /* end if_conex (f_machsubc) */
+	return r ;
+    } /* end subroutine (mach_subc) */
+} /* end export */
+
+
