@@ -1,0 +1,104 @@
+/* ucsigsets MODULE (primary-module-interface) */
+/* charset=ISO8859-1 */
+/* lang=C++20 (conformance reviewed) */
+
+/* interface component for UNIX® library-3c */
+/* version %I% last-modified %G% */
+
+
+/* revision history:
+
+	= 2000-05-14, David A­D­ Morano
+	Originally written for Rightcore Network Services.
+
+	= 2020-05-07, David A-D- Morano
+	I converted this (formerly a header-only file) to a module.
+
+*/
+
+/* Copyright © 2000,2020 David A­D­ Morano.  All rights reserved. */
+
+module ;
+
+#include	<envstandards.h>	/* MUST be first to configure */
+#include	<pthread.h>		/* POSIX |pthread_setmask(3c)| */
+#include	<csignal>		/* CSTD */
+#include	<cerrno>		/* CSTD */
+#include	<cstddef>		/* CSTD */
+#include	<cstdlib>		/* CSTD */
+#include	<clanguage.h>		/* LIBU */
+#include	<usysbase.h>		/* LIBU */
+#include	<usyscalls.h>		/* LIBU */
+#include	<localmisc.h>		/* LIBU */
+
+export module usigsets ;
+
+/* local defines */
+
+
+/* local namespaces */
+
+
+/* local typedefs */
+
+
+/* external subroutines */
+
+
+/* external variables */
+
+
+/* exported structures */
+
+export {
+    struct usigsets {
+        int empty	(mut sigset_t *) noex ;
+        int fill	(mut sigset_t *) noex ;
+        int add		(mut sigset_t *,int) noex ;
+        int del		(mut sigset_t *,int) noex ;
+        int ismem	(con sigset_t *,int) const noex ;
+    } ; /* end struct (usigsets) */
+} /* end export (usigset) */
+
+export {
+    struct usigsetcon {
+	sigset_t	ss ;
+    } ; /* end struct */
+    struct usigset : usigsetcon {
+	int add		(int) noex ;
+	int del		(int) noex ;
+	int all		() noex ;
+	int none	() noex ;
+	int is		(int) const noex ;
+	int operator +=	(int) noex ;
+	int operator -=	(int) noex ;
+	int operator <<	(int) noex ;
+	int operator >>	(int) noex ;
+	usigset() noex ;
+	usigset(int) noex ;
+    } ; /* end struct (usigset) */
+} /* end export */
+
+
+/* forward references */
+
+
+/* local variables */
+
+
+/* exported variables */
+
+export {
+    extern usigsets	usigseter ;
+} /* end export */
+
+
+/* exported subroutines */
+
+export {
+    int u_sigmask(int,con usigset *,mut usigset * = nullptr) noex ;
+    int u_sigmask(int,con usigset *,mut sigset_t *) noex ;
+    int u_sigwait(con usigset *,mut int * = nullptr) noex ;
+} /* end export */
+
+
