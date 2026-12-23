@@ -47,6 +47,14 @@
 #endif
 #endif /* conex */
 
+#ifndef	over
+#ifdef	__cplusplus
+#define	over			override
+#else
+#define	over			/* override */
+#endif
+#endif /* over */
+
 #ifdef	__cplusplus
 #ifndef	typeof
 #define	typeof			decltype
@@ -123,6 +131,10 @@
 #endif
 #endif /* __cplusplus */
 
+#ifndef	loc
+#define	loc			static
+#endif
+
 #ifndef	èxt
 #define	èxt			extern
 #endif
@@ -148,6 +160,18 @@
 #endif
 
 #ifdef	__cplusplus
+#ifndef	statcon
+#define	statcon			static const
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconst
+#define	statconst		static const
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
 #ifndef	statcexpr
 #define	statcexpr		static constexpr
 #endif
@@ -164,6 +188,28 @@
 #define	statceval		static consteval
 #endif
 #endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconex
+#define	statconex		static constexpr
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconin
+#define	statconin		static constinit
+#endif
+#endif /* __cplusplus */
+
+#ifdef	__cplusplus
+#ifndef	statconev
+#define	statconev		static consteval
+#endif
+#endif /* __cplusplus */
+
+#ifndef	destruct_at
+#define	destruct_at		destroy_at
+#endif
 
 
 #endif /* CLANGUAGEKEYWORDS_INCLUDE */
