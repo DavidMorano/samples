@@ -5,6 +5,7 @@
 /* c-string comparisons w/ maximum length and case variations */
 /* version %I% last-modified %G% */
 
+#define	CF_DEBUG	0		/* debugging */
 
 /* revision history:
 
@@ -57,11 +58,17 @@
 #include	<mkchar.h>		/* LIBU */
 #include	<localmisc.h>		/* LIBU */
 #include	<cmporders.h>		/* LIBU */
+#include	<deb.hh>		/* LIBU */
 
 #include	"cmpstrn.h"		/* µCMP */
 
+import deb ;				/* debugging */
 
 /* local defines */
+
+#ifndef	CF_DEBUG
+#define	CF_DEBUG	0		/* debugging */
+#endif
 
 
 /* imported namespaces */
@@ -104,25 +111,32 @@ local int cmpstrnøc(cmpn_f,ccharp,ccharp,int,cmporders) noex ;
 
 /* local variables */
 
+cbool			f_debug		= CF_DEBUG ;
+
 
 /* exported variables */
 
 
 /* exported subroutines */
 
-    int cmpstrnbc(cchar *s1,cchar *s2,int n) noex {
+int cmpstrnbc(cchar *s1,cchar *s2,int n) noex {
         int             rc = 0 ;
+	DEBPRINTF("ent\n") ;
         if (s1 && s2) ylikely {
             rc = cmpstrn(s1,s2,n) ;
         } /* end if (non-null) */
         return rc ;
-    } /* end subroutine (strnnasecmp) */
-    int cmpstrnic(cchar *e1p,cchar *e2p,int n) noex {
+} /* end subroutine (cmpstrnbc) */
+
+int cmpstrnic(cchar *e1p,cchar *e2p,int n) noex {
+	DEBPRINTF("ent\n") ;
         return cmpstrnxc(touc,e1p,e2p,n) ;
-    } /* end subroutine */
-    int cmpstrnfc(cchar *e1p,cchar *e2p,int n) noex {
+} /* end subroutine (cmpstrnic) */
+
+int cmpstrnfc(cchar *e1p,cchar *e2p,int n) noex {
+	DEBPRINTF("ent\n") ;
         return cmpstrnxc(tofc,e1p,e2p,n) ;
-    } /* end subroutine (cmpstrnfc) */
+} /* end subroutine (cmpstrnfc) */
 
 int cmpstrnbco(cchar *e1p,cchar *e2p,int n) noex {
     	return (+ cmpstrnbc(e1p,e2p,n)) ;
@@ -177,6 +191,7 @@ int cmpstrnøcfcr(cchar *s1,cchar *s2,int n) noex {
 
 local int cmpstrnxc(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
         int             rc = 0 ;
+	DEBPRINTF("ent\n") ;
         if (e1p && e2p) ylikely {
             int ch1, ch2 ;
             for (int i = 0 ; (i < n) ; i += 1) {
@@ -186,6 +201,7 @@ local int cmpstrnxc(toxc_f tox,cchar *e1p,cchar *e2p,int n) noex {
                 if (rc || !ch1 || !ch2) break ;
             } /* end for */
         } /* end if (non-null) */
+	DEBPRINTF("ret rc=%d\n",rc) ;
         return rc ;
 } /* end subroutine cmpstrnxc) */
 
