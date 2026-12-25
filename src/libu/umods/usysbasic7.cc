@@ -1,4 +1,4 @@
-/* usysbasic7 MODULE (implementation) */
+/* usysbasic6 MODULE (implementation) */
 /* charset=ISO8859-1 */
 /* lang=C++20 */
 
